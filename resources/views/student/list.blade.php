@@ -36,5 +36,6 @@
                 </tr>
             @endforelse
         </tbody>
-    </table></div>
+    </table>
+   </div>
 </x-layouts.app>
