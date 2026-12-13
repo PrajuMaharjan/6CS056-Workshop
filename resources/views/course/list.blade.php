@@ -1,13 +1,13 @@
-@extends('layouts.app')
+<x-layouts.app title="Courses">
+    <header class="page-heading page-heading-row">
+        <div>
+            <h1>Courses</h1>
+            <p class="muted">Browse and manage your course collection.</p>
+        </div>
+        <a href="{{ route('courses.create') }}" class="btn btn-primary">Add course</a>
+    </header>
 
-@section('title', 'Courses')
-
-@section('content')
-    <h1>Courses</h1>
-
-    <a href="{{ route('courses.create') }}" class="btn">Create Course</a>
-
-    <table>
+    <div class="table-wrap"><table>
         <thead>
             <tr>
                 <th>ID</th>
@@ -29,8 +29,8 @@
                     <td>{{ $course->difficulty }}</td>
                     <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
                     <td>
-                        <a href="{{ route('courses.show', $course) }}">View</a>
-                        <a href="{{ route('courses.edit', $course) }}">Edit</a>
+                        <a class="btn" href="{{ route('courses.show', $course) }}">View</a>
+                        <a class="btn" href="{{ route('courses.edit', $course) }}">Edit</a>
                         <x-delete-form :action="route('courses.destroy', $course)" />
                     </td>
                 </tr>
@@ -40,5 +40,5 @@
                 </tr>
             @endforelse
         </tbody>
-    </table>
-@endsection
+    </table></div>
+</x-layouts.app>

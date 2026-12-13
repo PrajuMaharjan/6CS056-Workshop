@@ -4,87 +4,91 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
 class CourseController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(Request $request)
     {
-         return view('course.list', ['courses' => Course::all()]);
+        $user = $request->user();
+
+        if ($user->role === 'admin') {
+            $courses = Course::with('user')->get();
+        } else {
+            $courses = $user->courses()->get();
+        }
+
+        return view('course.list', ['courses' => $courses]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
         return view('course.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        $course=Course::create($request->validate($this->rules()));
+        $validated = $request->validate($this->rules());
+
+        $validated['is_active'] = $request->boolean('is_active');
+
+        $course = $request->user()->courses()->create($validated);
 
         return redirect()
-                ->route('courses.index')
-                ->with('success',"Course {$course->name} created successfully!");
+            ->route('courses.index')
+            ->with('success', "Course {$course->name} created successfully!");
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Course $course)
     {
+        Gate::authorize('manage-course', $course);
+
         return view('course.detail', ['course' => $course]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Course $course)
     {
-        return view('course.edit',['course'=>$course]);
+        Gate::authorize('manage-course', $course);
+
+        return view('course.edit', ['course' => $course]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Course $course)
     {
-        $course->update($request->validate($this->rules()));
+        Gate::authorize('manage-course', $course);
+
+        $validated = $request->validate($this->rules());
+
+        $validated['is_active'] = $request->boolean('is_active');
+
+        $course->update($validated);
 
         return redirect()
-                ->route('courses.show',$course)
-                ->with('success','Course updated successfully');
+            ->route('courses.show', $course)
+            ->with('success', 'Course updated successfully!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Course $course)
     {
+        Gate::authorize('manage-course', $course);
+
         $course->delete();
 
         return redirect()
-                ->route('courses.index')
-                ->with('success','Course deleted successfully!');
+            ->route('courses.index')
+            ->with('success', 'Course deleted successfully!');
     }
 
-    private function rules(): array{
-
-        return[
+    private function rules(): array
+    {
+        return [
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
             'duration' => 'required|integer|min:1',
             'fee' => 'required|numeric|min:0',
-            'difficulty' => ['required',Rule::in(['Easy','Medium','Hard'])],
-            'is_active'=>'boolean',
+            'difficulty' => ['required', Rule::in(['Easy', 'Medium', 'Hard'])],
+            'is_active' => 'sometimes|boolean',
         ];
     }
 }
