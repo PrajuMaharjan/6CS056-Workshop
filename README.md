@@ -5,4 +5,5 @@
   Workshop1(CRUD)
   Workshop2(MVC refactor with Blade components) is extended from Workshop1.
   Workshop3(Web Services with REST API) is extended from Workshop2.
-  Workshop4() is also extended from Workshop2.
+  Workshop4(Authentication and Authorization) is extended from Workshop3.
+  Workshop5(Course/Student Search and Pagination) is extended from Workshop4.
