@@ -5,6 +5,7 @@
             <a href="{{ route('register') }}" class="{{ request()->routeIs('register') ? 'font-bold underline' : '' }}">Register</a>
             <a href="{{ route('login') }}" class="{{ request()->routeIs('login') ? 'font-bold underline' : '' }}">Login</a>
         @endguest
+
         @auth
             <a href="{{ route('courses.index') }}" class="{{ request()->routeIs('courses.*') ? 'font-bold underline' : '' }}">Courses</a>
             <a href="{{ route('students.index') }}" class="{{ request()->routeIs('students.*') ? 'font-bold underline' : '' }}">Students</a>

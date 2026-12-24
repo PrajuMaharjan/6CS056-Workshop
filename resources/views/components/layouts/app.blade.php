@@ -14,13 +14,19 @@
 
     <main class="mx-auto px-6 py-8 {{ request()->routeIs('login', 'register') ? 'max-w-md' : 'max-w-6xl' }}">
         <x-alert />
+
         @if ($errors->any() && ! request()->routeIs('login', 'register'))
             <div class="mb-4 rounded border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
                 Please correct the highlighted fields and try again.
             </div>
         @endif
+
         {{ $slot }}
     </main>
+
+    <x-footer />
+</body>
+
 
     <x-footer />
 </body>
